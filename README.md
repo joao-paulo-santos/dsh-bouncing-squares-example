@@ -21,9 +21,7 @@ three bouncing squares share your screen, each driven by one settings scope.
 - Close every session: only the global square remains, because global
   values exist without a session context.
 - The workspace square's Text prefix (enum) and Text suffixes (multiselect)
-  decorate its label. The global square's size (number) resizes it. The
-  session square's Say hello (keybind) fires a notification when the
-  notifications plugin is installed.
+  decorate its label. The global square's size (number) resizes it.
 
 ## The settings it registers
 
@@ -33,21 +31,20 @@ have:
 
 | scope | keys | types exercised |
 |---|---|---|
-| `session` | show, color, text, speed, hello | toggle, color, text, slider, keybind |
+| `session` | show, color, text, speed | toggle, color, text, slider |
 | `workspace` | show, color, text, speed, prefix, suffixes | toggle, color, text, slider, enum, multiselect |
 | `global` | show, color, text, speed, size | toggle, color, text, slider, number |
 
 ## Code tour
 
-- `lib/index.js`, host half: one `gs.register` call per setting. The
-  `POST /bouncing-squares/hello` route at the bottom shows the
-  optional-notifications pattern a keybind needs to reach the host.
+- `lib/index.js`, host half: one `gs.register` call per setting, nothing
+  else.
 - `lib/client.js`, browser half: each square is a handful of
   `gs.useSetting(NS, scope, key)` calls plus physics. The platform hook
   owns the session context, subscriptions, default fallback, and writes;
   module-scope flight state survives context switches. The global square
   reads the sessionless context, which is why it bounces with no session
-  open. The session square's keybind is one `gs.useKeybind` call.
+  open.
 
 ## How to install
 
