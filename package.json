@@ -1,6 +1,6 @@
 {
   "name": "dsh-bouncing-squares-example",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Example plugin for dsh-granular-settings: three bouncing squares, one per settings scope (session, workspace, global). Switch sessions and workspaces to watch each scope behave differently. Exercises toggle, text, color, slider, number, enum, multiselect, and keybind controls.",
   "type": "module",
   "license": "MIT",

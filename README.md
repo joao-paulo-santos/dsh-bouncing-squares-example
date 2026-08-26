@@ -42,10 +42,12 @@ have:
 - `lib/index.js`, host half: one `gs.register` call per setting. The
   `POST /bouncing-squares/hello` route at the bottom shows the
   optional-notifications pattern a keybind needs to reach the host.
-- `lib/client.js`, browser half: a `granularSettingsClient` consumer. Three
-  squares share one describe stream. Module-scope physics survive context
-  switches. The global square falls back to the sessionless context, which
-  is why it bounces with no session open.
+- `lib/client.js`, browser half: each square is a handful of
+  `gs.useSetting(NS, scope, key)` calls plus physics. The platform hook
+  owns the session context, subscriptions, default fallback, and writes;
+  module-scope flight state survives context switches. The global square
+  reads the sessionless context, which is why it bounces with no session
+  open. The session square's keybind is one `gs.useKeybind` call.
 
 ## How to install
 
