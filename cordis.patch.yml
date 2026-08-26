@@ -1,0 +1,5 @@
+# dsh-bouncing-squares-example: three bouncing squares (session, workspace,
+# global), the example plugin for dsh-granular-settings.
+- insert:
+    - id: bouncing-squares
+      name: dsh-bouncing-squares-example
